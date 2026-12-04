@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CarterPCs: iPhones Saviour</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div id="game-wrapper">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+            <div id="menu-overlay" class="overlay">
+                <h1>CARTER FLIES: iPHONES Saviour</h1>
+                <p id="progress-text">Infinity iPhones Collected: 0 / 17</p>
+                <div id="level-grid"></div>
+                <button id="duo-btn" disabled>🔒 FINAL STAGE: Defeat S26 Ultra</button>
+                <small class="hint">Fly: Space / Up / Left-Click • Shoot iPhones (Boss Fight): F / Right-Click • Hitboxes: H</small>
+            </div>
+
+            <div id="crash-overlay" class="overlay hidden">
+            <video id="crash-video" src="assets/video/carter_crash.mp4" playsinline></video>
+            <button id="retry-btn">Fly Again</button>
+            </div>
+
+            <div id="ending-overlay" class="overlay hidden">
+            <h1>VICTORY! SAMSUNG S26 ULTRA DESTROYED!</h1>
+            <p>All 17 iPhones + the iPhone Duo obliterated the Android Empire!</p>
+            <button id="menu-btn">Back to Level Select</button>
+            </div>
+        </div>
+
+        <script src="js/storage.js"></script>
+        <script src="js/game.js"></script>
+    </body>
+</html>
