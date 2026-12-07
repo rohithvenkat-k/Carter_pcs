@@ -21,9 +21,39 @@ const LEVELS = [
     { name: "iPhone 18 Pro", meters: 500, img: "assets/sprites/iphones/iphone18pro.png", speed: 5.1, goalDist: 500 * PX_PER_METER }
 ];
 
+const FIELD_OP_LEVELS = [
+    { level: 1, size: 5, phones: 3, maxModelIdx: 0, includeDuo: false, label: "Sector 1 (5×5)" },
+    { level: 2, size: 6, phones: 5, maxModelIdx: 1, includeDuo: false, label: "Sector 2 (6×6)" },
+    { level: 3, size: 6, phones: 6, maxModelIdx: 2, includeDuo: false, label: "Sector 3 (6×6)" },
+    { level: 4, size: 7, phones: 8, maxModelIdx: 3, includeDuo: false, label: "Sector 4 (7×7)" },
+    { level: 5, size: 7, phones: 9, maxModelIdx: 4, includeDuo: false, label: "Sector 5 (7×7)" },
+    { level: 6, size: 8, phones: 11, maxModelIdx: 5, includeDuo: false, label: "Sector 6 (8×8)" },
+    { level: 7, size: 8, phones: 12, maxModelIdx: 6, includeDuo: false, label: "Sector 7 (8×8)" },
+    { level: 8, size: 9, phones: 14, maxModelIdx: 7, includeDuo: false, label: "Sector 8 (9×9)" },
+    { level: 9, size: 9, phones: 16, maxModelIdx: 8, includeDuo: false, label: "Sector 9 (9×9)" },
+    { level: 10, size: 10, phones: 18, maxModelIdx: 9, includeDuo: false, label: "Sector 10 (10×10)" },
+    { level: 11, size: 11, phones: 21, maxModelIdx: 10, includeDuo: false, label: "Sector 11 (11×11)" },
+    { level: 12, size: 12, phones: 24, maxModelIdx: 11, includeDuo: false, label: "Sector 12 (12×12)" },
+    { level: 13, size: 12, phones: 26, maxModelIdx: 12, includeDuo: false, label: "Sector 13 (12×12)" },
+    { level: 14, size: 13, phones: 29, maxModelIdx: 13, includeDuo: false, label: "Sector 14 (13×13)" },
+    { level: 15, size: 14, phones: 32, maxModelIdx: 14, includeDuo: false, label: "Sector 15 (14×14)" },
+    { level: 16, size: 14, phones: 35, maxModelIdx: 15, includeDuo: false, label: "Sector 16 (14×14)" },
+    { level: 17, size: 15, phones: 38, maxModelIdx: 16, includeDuo: false, label: "Sector 17 (15×15)" },
+    { level: 18, size: 16, phones: 42, maxModelIdx: 16, includeDuo: true, label: "Sector 18: ALL + DUO (16×16)" }
+];
+
 function getSaveData() {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { unlockedCount: 1, collected: [], duoUnlocked: false, bossUnlocked: false };
+    if (!raw) {
+        return {
+            unlockedCount: 1,
+            collected: [],
+            duoUnlocked: false,
+            bossUnlocked: false,
+            fieldOpUnlocked: 1,
+            fieldOpCleared: []
+        };
+    }
     try {
         const parsed = JSON.parse(raw);
         const collected = parsed.collected || [];
@@ -31,10 +61,19 @@ function getSaveData() {
             unlockedCount: parsed.unlockedCount || 1,
             collected: collected,
             duoUnlocked: collected.length >= LEVELS.length,
-            bossUnlocked: !!parsed.bossUnlocked
+            bossUnlocked: !!parsed.bossUnlocked,
+            fieldOpUnlocked: parsed.fieldOpUnlocked || 1,
+            fieldOpCleared: parsed.fieldOpCleared || []
         };
     } catch {
-        return { unlockedCount: 1, collected: [], duoUnlocked: false, bossUnlocked: false };
+        return {
+            unlockedCount: 1,
+            collected: [],
+            duoUnlocked: false,
+            bossUnlocked: false,
+            fieldOpUnlocked: 1,
+            fieldOpCleared: []
+        };
     }
 }
 
@@ -52,8 +91,20 @@ function saveLevelFinish(levelIndex, gotPhone) {
 }
 
 function saveDuoComplete() {
-  const data = getSaveData();
-  data.duoUnlocked = data.collected.length >= LEVELS.length;
-  data.bossUnlocked = true;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const data = getSaveData();
+    data.duoUnlocked = data.collected.length >= LEVELS.length;
+    data.bossUnlocked = true;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function saveFieldOpComplete(levelIndex) {
+    const data = getSaveData();
+    const lvlNum = FIELD_OP_LEVELS[levelIndex].level;
+    if (!data.fieldOpCleared.includes(lvlNum)) {
+        data.fieldOpCleared.push(lvlNum);
+    }
+    if (levelIndex + 1 < FIELD_OP_LEVELS.length) {
+        data.fieldOpUnlocked = Math.max(data.fieldOpUnlocked, levelIndex + 2);
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }

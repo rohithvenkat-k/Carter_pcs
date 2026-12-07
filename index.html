@@ -1,41 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CarterPCs: iPHONE Saviour</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div id="game-wrapper">
-    <canvas id="gameCanvas" width="960" height="540"></canvas>
-    <button id="action-btn" class="hidden">🎯 ACTION (F)</button>
-    <button id="skip-btn" class="hidden">SKIP &gt;&gt;</button>
-
-    <div id="menu-overlay" class="overlay">
-      <h1>CarterPCs: iPHONE Saviour</h1>
-      <p id="progress-text">iPhones Saved: 0 / 17 (All 17 required to unlock Stage 18)</p>
-      <div id="level-grid"></div>
-      <div class="final-row">
-        <button id="duo-btn" disabled>🔒 Stage 18: Louis Chase (iPhone Duo)</button>
-        <button id="boss-btn" disabled>🔒 Stage 19: Samsung S26 Ultra Boss</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarterPCs: iPHONE Saviour</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-wrapper">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <button id="hub-back-btn" class="hidden">← Main Menu</button>
+      <button id="action-btn" class="hidden">🎯 ACTION (F)</button>
+      <button id="skip-btn" class="hidden">SKIP &gt;&gt;</button>
+      <div id="hub-overlay" class="overlay">
+        <h1>CarterPCs: iPHONE Saviour</h1>
+        <p class="subtitle">Select a Game Mode</p>
+        <div id="hub-grid">
+          <div class="game-card active-card" id="card-plane-chase">
+            <div class="card-badge">PLAYABLE</div>
+            <h2>Plane Chase</h2>
+            <p>Rescue all 17 stolen iPhones, outsmart Luis for the iPhone DUO, and defeat the Samsung S26 Ultra.</p>
+            <span id="plane-progress-badge">Progress: 0 / 17 iPhones</span>
+            <button id="play-plane-btn">PLAY PLANE CHASE</button>
+          </div>
+          <div class="game-card active-card" id="card-field-op">
+            <div class="card-badge">NEW MISSION</div>
+            <h2>iPHONE Field Operation</h2>
+            <p>Scan an unstable field (5×5 to 16×16) to tag and rescue scattered iPhones before they burst.</p>
+            <span id="field-progress-badge">Progress: 0 / 18 Sectors</span>
+            <button id="play-field-btn">PLAY FIELD OPERATION</button>
+          </div>
+          <div class="game-card locked-card">
+            <div class="card-badge soon-badge">COMING SOON</div>
+            <h2>Mini-Game 3</h2>
+            <p>Future CarterPCs arcade challenge slot.</p>
+            <button disabled>LOCKED</button>
+          </div>
+        </div>
       </div>
-      <small class="hint">Takeoff: Hold D / Right until 110 KTS, then S / Down to Lift Off • W / Up: Dive (0 Fuel) • F / Right-Click: Throw / Shoot • H: Hitboxes</small>
+      <div id="menu-overlay" class="overlay hidden">
+        <h1>Plane Chase — Stage Select</h1>
+        <p id="progress-text">iPhones Saved: 0 / 17 (All 17 required to unlock Stage 18)</p>
+        <div id="level-grid"></div>
+        <div class="final-row">
+          <button id="duo-btn" disabled>🔒 Stage 18: Louis Chase (iPhone Duo)</button>
+          <button id="boss-btn" disabled>🔒 Stage 19: Samsung S26 Ultra Boss</button>
+        </div>
+        <small class="hint">Takeoff: Hold D / Right until 110 KTS, then S / Down to Lift Off • W / Up: Dive (0 Fuel) • F / Right-Click: Throw / Shoot • H: Hitboxes</small>
+      </div>
+      <div id="field-menu-overlay" class="overlay hidden">
+        <h1>iPHONE Field Operation — Sector Select</h1>
+        <p id="field-progress-text">Sectors Cleared: 0 / 18</p>
+        <div id="field-level-grid"></div>
+        <small class="hint">Left-Click: Scan Safe Tile • Right-Click / F / Toggle Mode: Tag Scattered iPhone with AirPods Beacon (Clicking an untagged iPhone bursts it!)</small>
+      </div>
+      <div id="crash-overlay" class="overlay hidden">
+        <video id="crash-video" src="assets/video/carter_crash.mp4" playsinline></video>
+        <div class="final-row">
+          <button id="retry-btn">Fly Again</button>
+          <button id="crash-menu-btn" class="secondary-btn">Stage Select</button>
+        </div>
+      </div>
+      <div id="ending-overlay" class="overlay hidden">
+        <h1>VICTORY! SAMSUNG S26 ULTRA DESTROYED!</h1>
+        <p>Carter reunited with his beloved iPhone Duo, saved all 17 iPhones, and shattered the Android Empire!</p>
+        <button id="menu-btn">Back to Stage Select</button>
+      </div>
     </div>
-
-    <div id="crash-overlay" class="overlay hidden">
-      <video id="crash-video" src="assets/video/carter_crash.mp4" playsinline></video>
-      <button id="retry-btn">Fly Again</button>
-    </div>
-
-    <div id="ending-overlay" class="overlay hidden">
-      <h1>VICTORY! SAMSUNG S26 ULTRA DESTROYED!</h1>
-      <p>Carter reunited with his beloved iPhone Duo, saved all 17 iPhones, and shattered the Android Empire!</p>
-      <button id="menu-btn">Back to Level Select</button>
-    </div>
-  </div>
-
-  <script src="js/storage.js"></script>
-  <script src="js/game.js"></script>
-</body>
+    <script src="js/storage.js"></script>
+    <script src="js/plane_chase.js"></script>
+    <script src="js/iphone_field_op.js"></script>
+    <script src="js/hub.js"></script>
+  </body>
 </html>
