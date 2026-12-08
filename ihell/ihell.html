@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>CARTER'S iHELL — E-Waste Mountain</title>
+        <link rel="stylesheet" href="ihell.css" />
+    </head>
+    <body>
+        <div id="ihell-wrapper">
+            <canvas id="ihellCanvas" width="960" height="540"></canvas>
+            <div id="top-bar">
+                <button id="back-hub-btn">← Main Hub</button>
+                <div id="zone-indicator">ZONE 1: E-WASTE FOOTHILLS • ALTITUDE: 0m</div>
+                <div id="top-actions">
+                    <button id="inv-toggle-btn">📱 iPhones (0/18) [I]</button>
+                    <button id="respawn-btn" title="Respawn at last checkpoint">↺ Checkpoint [R]</button>
+                </div>
+            </div>
+            <div id="status-pills">
+                <span id="pill-gravity" class="pill hidden">INVERTED GRAVITY</span>
+                <span id="pill-reverse" class="pill hidden">CONTROLS REVERSED</span>
+            </div>
+            <div id="inventory-drawer" class="hidden">
+                <div class="inv-header">
+                    <h2>Collected iPhones (Saved Permanently)</h2>
+                    <button id="inv-close-btn">✕</button>
+                </div>
+                <div id="inventory-grid"></div>
+                <div id="stats-strip"></div>
+            </div>
+            <div id="toast-banner" class="hidden"></div>
+        </div>
+        <script src="js/ihell_storage.js"></script>
+        <script src="js/ihell_audio.js"></script>
+        <script src="js/ihell_entities.js"></script>
+        <script src="js/ihell_physics.js"></script>
+        <script src="js/ihell_world.js"></script>
+        <script src="js/zones/zone_01_foothills.js"></script>
+        <script src="js/ihell_main.js"></script>
+    </body>
+</html>

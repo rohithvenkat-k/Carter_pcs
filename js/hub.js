@@ -1,9 +1,11 @@
 const hubOverlay = document.getElementById("hub-overlay");
 const playPlaneBtn = document.getElementById("play-plane-btn");
 const playFieldBtn = document.getElementById("play-field-btn");
+const playIhellBtn = document.getElementById("play-ihell-btn");
 const hubBackBtn = document.getElementById("hub-back-btn");
 const planeProgressBadge = document.getElementById("plane-progress-badge");
 const fieldProgressBadge = document.getElementById("field-progress-badge");
+const ihellProgressBadge = document.getElementById("ihell-progress-badge");
 
 let activeGameModule = null;
 
@@ -29,6 +31,18 @@ function openMainHub() {
   planeProgressBadge.textContent = `Progress: ${save.collected.length} / ${LEVELS.length} iPhones${save.bossUnlocked ? " • S26 Boss Unlocked" : ""}`;
   fieldProgressBadge.textContent = `Progress: ${save.fieldOpCleared.length} / ${FIELD_OP_LEVELS.length} Sectors`;
 
+  let ihellCount = 0;
+  try {
+    const rawIhell = localStorage.getItem("carters_ihell_save_v1");
+    if (rawIhell) {
+      const parsed = JSON.parse(rawIhell);
+      ihellCount = (parsed.collected || []).length;
+    }
+  } catch {}
+  if (ihellProgressBadge) {
+    ihellProgressBadge.textContent = `Progress: ${ihellCount} / 18 iPhones`;
+  }
+
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -49,6 +63,12 @@ playFieldBtn.onclick = () => {
   activeGameModule = IphoneFieldOpGame;
   IphoneFieldOpGame.start();
 };
+
+if (playIhellBtn) {
+  playIhellBtn.onclick = () => {
+    window.location.href = "ihell/ihell.html";
+  };
+}
 
 hubBackBtn.onclick = openMainHub;
 
