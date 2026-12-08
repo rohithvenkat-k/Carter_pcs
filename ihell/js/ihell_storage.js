@@ -62,7 +62,62 @@ const IhellStorage = (() => {
         } catch {}
     }
     function collectPhone(name) {
-        if (!data.collected.includes(name)) {
-
+        if(!data.collected.includes(name)) {
+            data.collected.push(name);
+            save();
+            return true;
+        }
+        return false;
     }
-})
+
+    function hasPhone(name) {
+        return data.collected.includes(name);
+    }
+    function setCheckpoint(x, y) {
+        data.checkpoint = {x, y};
+        save();
+    }
+
+    function recordSecret(id) {
+        if(!data.discoveredSecrets.includes(id)) {
+            data.discoveredSecrets.push(id);
+            data.stats.secretsDiscovered++;
+            save();
+            return true;
+        }
+        return false;
+    }
+
+    function recordSwitch(id) {
+        if (!data.activatedSwitches.includes(id)) {
+            data.activatedSwitches.push(id);
+            save();
+        }
+    }
+
+    function bumpStat(key, amount = 1) {
+        if (key in data.stats) {
+            data.stats[key] += amount;
+            save();
+        }
+    }
+
+    function addPlayTime(ms){
+        data.stats.playTimeMs += ms;
+    }
+    function gatData() {
+        return data;
+    }
+
+    return {
+        getData,
+        save,
+        collectPhone,
+        hasPhone,
+        setCheckpoint,
+        recordSecret,
+        recordSwitch,
+        bumpStat,
+        addPlayTime
+    };
+})();
