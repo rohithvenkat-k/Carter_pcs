@@ -1,0 +1,147 @@
+const IhellMountain = (() => {
+    function loadImg(src) {
+        const img = new Image();
+        img.src = src;
+        return img;
+    }
+
+    const SPRITES = {
+        carter: loadImg("../assets/sprites/character/carter.png"),
+        ddr1: loadImg("../assets/sprites/obstacles/ddr1.png"),
+        ddr2: loadImg("../assets/sprites/obstacles/ddr2.png"),
+        ddr3: loadImg("../assets/sprites/obstacles/ddr3.png"),
+        ddr4: loadImg("../assets/sprites/obstacles/ddr4.png"),
+        ddr5: loadImg("../assets/sprites/obstacles/ddr5.png"),
+        rtx1080ti: loadImg("../assets/sprites/obstacles/rtx1080ti.png"),
+        rtx2090: loadImg("../assets/sprites/obstacles/rtx2090.png"),
+        rtx3090: loadImg("../assets/sprites/obstacles/rtx3090.png"),
+        rtx4090: loadImg("../assets/sprites/obstacles/rtx4090.png"),
+        rtx5090: loadImg("../assets/sprites/obstacles/rtx5090.png")
+    };
+
+    const DDR_KEYS = ["ddr1", "ddr2", "ddr3", "ddr4", "ddr5"];
+
+    const WORLD = {
+        width: 4400,
+        groundY: 3600,
+        summitY: 420,
+        centerX: 2200,
+        baseHalfW: 1680,
+        craterHalfW: 230
+    };
+
+    function getHalfWidthAtY(y) {
+        if (y >= WORLD.groundY) return WORLD.baseHalfW;
+        if (y <= WORLD.summitY) return WORLD.craterHalfW;
+        const t = (WORLD.groundY - y) / (WORLD.groundY - WORLD.summitY);
+        const fujiCurve = Math.pow(1 - t, 1.45);
+        return WORLD.craterHalfW + (WORLD.baseHalfW - WORLD.craterHalfW) * fujiCurve;
+    }
+
+    function getSlopeSurfaceY(x) {
+        const dx = Math.abs(x - WORLD.centerX);
+        if (dx <= WORLD.carterHalfW) return WORLD.summitY;
+        if (dx >= WORLD.baseHalfW) return WORLD.groundY;
+        const ratio = (dx - WORLD.carterHalfW) / (WORLD.baseHalfW - WORLD.carterHalfW);
+        const t = 1 - Math.pow(ratio, 1 / 1.45);
+        return WORLD.ground - t * (WORLD.groundY - WORLD.summitY);
+    }
+
+    const LEDGES = [
+        { x: 640, y: 3490, w: 150, h: 34, sprite: "rtx1080ti" },
+        { x: 840, y: 3375, w: 145, h: 34, sprite: "rtx2090" },
+        { x: 670, y: 3255, w: 140, h: 32, sprite: "rtx1080ti" },
+        { x: 920, y: 3140, w: 155, h: 34, sprite: "rtx3090" },
+        { x: 1120, y: 3015, w: 145, h: 34, sprite: "rtx2090" },
+        { x: 950, y: 2890, w: 140, h: 32, sprite: "rtx4090" },
+        { x: 1180, y: 2765, w: 150, h: 34, sprite: "rtx3090" },
+        { x: 1360, y: 2635, w: 145, h: 34, sprite: "rtx4090" },
+        { x: 1190, y: 2505, w: 135, h: 32, sprite: "rtx2090" },
+        { x: 1410, y: 2375, w: 150, h: 34, sprite: "rtx5090" },
+        { x: 1560, y: 2235, w: 140, h: 32, sprite: "rtx3090" },
+        { x: 1390, y: 2100, w: 135, h: 32, sprite: "rtx4090" },
+        { x: 1590, y: 1965, w: 145, h: 34, sprite: "rtx5090" },
+        { x: 1710, y: 1825, w: 135, h: 32, sprite: "rtx3090" },
+        { x: 1540, y: 1690, w: 130, h: 32, sprite: "rtx4090" },
+        { x: 1730, y: 1550, w: 140, h: 34, sprite: "rtx5090" },
+        { x: 1820, y: 1410, w: 130, h: 32, sprite: "rtx4090" },
+        { x: 1670, y: 1270, w: 125, h: 30, sprite: "rtx3090" },
+        { x: 1840, y: 1130, w: 135, h: 32, sprite: "rtx5090" },
+        { x: 1910, y: 990, w: 125, h: 30, sprite: "rtx4090" },
+        { x: 1780, y: 850, w: 120, h: 30, sprite: "rtx5090" },
+        { x: 1920, y: 710, w: 125, h: 30, sprite: "rtx4090" },
+        { x: 1960, y: 565, w: 130, h: 32, sprite: "rtx5090" },
+
+        { x: 3610, y: 3490, w: 150, h: 34, sprite: "rtx1080ti" },
+        { x: 3415, y: 3375, w: 145, h: 34, sprite: "rtx2090" },
+        { x: 3590, y: 3255, w: 140, h: 32, sprite: "rtx1080ti" },
+        { x: 3325, y: 3140, w: 155, h: 34, sprite: "rtx3090" },
+        { x: 3135, y: 3015, w: 145, h: 34, sprite: "rtx2090" },
+        { x: 3310, y: 2890, w: 140, h: 32, sprite: "rtx4090" },
+        { x: 3070, y: 2765, w: 150, h: 34, sprite: "rtx3090" },
+        { x: 2895, y: 2635, w: 145, h: 34, sprite: "rtx4090" },
+        { x: 3075, y: 2505, w: 135, h: 32, sprite: "rtx2090" },
+        { x: 2840, y: 2375, w: 150, h: 34, sprite: "rtx5090" },
+        { x: 2700, y: 2235, w: 140, h: 32, sprite: "rtx3090" },
+        { x: 2875, y: 2100, w: 135, h: 32, sprite: "rtx4090" },
+        { x: 2665, y: 1965, w: 145, h: 34, sprite: "rtx5090" },
+        { x: 2555, y: 1825, w: 135, h: 32, sprite: "rtx3090" },
+        { x: 2730, y: 1690, w: 130, h: 32, sprite: "rtx4090" },
+        { x: 2530, y: 1550, w: 140, h: 34, sprite: "rtx5090" },
+        { x: 2450, y: 1410, w: 130, h: 32, sprite: "rtx4090" },
+        { x: 2605, y: 1270, w: 125, h: 30, sprite: "rtx3090" },
+        { x: 2425, y: 1130, w: 135, h: 32, sprite: "rtx5090" },
+        { x: 2365, y: 990, w: 125, h: 30, sprite: "rtx4090" },
+        { x: 2500, y: 850, w: 120, h: 30, sprite: "rtx5090" },
+        { x: 2355, y: 710, w: 125, h: 30, sprite: "rtx4090" },
+        { x: 2310, y: 565, w: 130, h: 32, sprite: "rtx5090" }
+    ];
+
+    const E_WASTE_DECOR = [];
+    for (let i = 0; i < 65; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const t = (i / 65);
+        const y = WORLD.groundY - 40 - t * (WORLD.groundY - WORLD.summitY - 90);
+        const hw = getHalfWidthAtY(y);
+        const inset = 35 + ((i * 47) % Math.max(60, Math.floor(hw * 0.55)));
+        E_WASTE_DECOR.push({
+            x: WORLD.centerX + side * (hw - inset),
+            y,
+            w: 32 + (i % 3) * 14,
+            h: 44 + (i % 4) * 14,
+            rot: ((i * 37) % 360) * (Math.PI / 180),
+            sprite: i % 3 === 0 ? DDR_KEYS[i % DDR_KEYS.length] : ["rtx1080ti", "rtx2090", "rtx3090", "rtx4090", "rtx5090"][i % 5]
+        });
+    }
+
+    let fallingRams = [];
+    let ramWarnings = [];
+    let ramSpawnTimer = 55;
+    let lavaSparks = [];
+
+    function update(dt, player, camY, onRamHit) {
+        if (player.y < WORLD.groundY - 120) {
+            ramSpawnTimer -= dt;
+            if (ramSpawnTimer <= 0) {
+                const altitudeRatio = Math.max(0, Math.min(1, (WORLD.groundY - player.y) / (WORLD.groundY - WORLD.summitY)));
+                ramSpawnTimer = Math.max(38, 95 - altitudeRatio * 52);
+                const targetX = player.x + player.w / 2 + (Math.random() - 0.5) * 260;
+                const clampedX = Math.max(WORLD.centerX - WORLD.baseHalfW, Math.min(WORLD.centerX + WORLD.baseHalfW, targetX));
+                ramWarnings.push({
+                    x: clampedX,
+                    timer: 34,
+                    sprite: DDR_KEYS[Math.floor(Math.random() * DDR_KEYS.length)],
+                    speed: 6.2 + altitudeRatio + 3.2,
+                });
+            }
+        }
+
+        for (let i = ramWarnings.length - 1; i >= 0; i--) {
+            const w = ramWarnings[i];
+            w.timer -= dt;
+            if (w.timer <= 0) {
+                fallingRams.push({
+                    x: w.x - 16,
+                    y: camY - 70,
+                    w: 32,
+                    
